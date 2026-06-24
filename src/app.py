@@ -6,7 +6,7 @@ from nltk.tokenize.treebank import TreebankWordDetokenizer
 from deep_translator import GoogleTranslator
 import langcodes
 
-# ── Constants ──────────────────────────────────────────────────────────────────
+#  Constants 
 SPELL_LANGS = {"en", "es", "fr", "pt", "de", "ru", "ar", "eu", "lv", "nl"}
 
 TARGET_LANGS = {
@@ -36,11 +36,11 @@ EXAMPLES_S = [
     "She goed to the store and buyed some appls.",
 ]
 
-# ── Page config ────────────────────────────────────────────────────────────────
+#  Page config 
 st.set_page_config(page_title="NLP Pipeline Demo", layout="centered")
 
 
-# ── Helper functions ───────────────────────────────────────────────────────────
+#  Helper functions 
 @st.cache_resource
 def get_spellchecker(code: str) -> SpellChecker:
     return SpellChecker(language=code)
@@ -60,7 +60,7 @@ def detect_language(raw: str):
         return None
 
 
-# ── Pipeline functions ─────────────────────────────────────────────────────────
+#  Pipeline functions 
 def fix_typos(text: str, code: str) -> tuple[str, bool]:
     checker = get_spellchecker(code)
     tokens = wordpunct_tokenize(text)
@@ -107,12 +107,12 @@ def run_spellcheck(text: str) -> dict:
     return {"ok": True, "fixed": fixed, "changed": changed, "lang": code}
 
 
-# ── UI ─────────────────────────────────────────────────────────────────────────
+#  UI 
 st.title("NLP Pipeline Demo")
 
 tab_t, tab_s = st.tabs(["Dịch văn bản", "Sửa lỗi chính tả"])
 
-# ── Tab 1: Translation ─────────────────────────────────────────────────────────
+#  Tab 1: Translation 
 with tab_t:
     st.header("Dịch văn bản")
 
@@ -129,7 +129,7 @@ with tab_t:
         if len(text_t.strip()) < MIN_INPUT_LENGTH:
             st.warning(f"Vui lòng nhập ít nhất {MIN_INPUT_LENGTH} ký tự.")
         else:
-            # ── Placeholder 1 ──────────────────────────────────────────────────
+            #  Placeholder 1 
             # Call run_translation and persist the result dict so the display
             # block below survives Streamlit reruns without re-running the API.
             st.session_state.res_t = run_translation(
@@ -153,7 +153,7 @@ with tab_t:
             )
             st.write(res["translated"])
 
-# ── Tab 2: Spellcheck ──────────────────────────────────────────────────────────
+# Tab 2: Spellcheck 
 with tab_s:
     st.header("Sửa lỗi chính tả")
 
@@ -169,7 +169,7 @@ with tab_s:
         if len(text_s.strip()) < MIN_INPUT_LENGTH:
             st.warning(f"Vui lòng nhập ít nhất {MIN_INPUT_LENGTH} ký tự.")
         else:
-            # ── Placeholder 2 ──────────────────────────────────────────────────
+            #  Placeholder 2 
             # Call run_spellcheck and persist so display survives reruns.
             st.session_state.res_s = run_spellcheck(text_s.strip())
 
